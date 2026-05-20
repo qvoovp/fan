@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>모바일 계산기</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;}
+body{background:#1e1e2f;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:16px;}
+.calculator{background:#2d2d3a;border-radius:32px;padding:20px;width:100%;max-width:400px;box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+.display{width:100%;height:90px;background:#0f0f14;border:none;border-radius:28px;color:#ffffff;font-size:2.2rem;text-align:right;padding:20px;margin-bottom:20px;font-weight:500;}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+button{height:70px;border:none;border-radius:28px;font-size:1.5rem;font-weight:bold;background:#3a3a4a;color:white;cursor:pointer;transition:0.05s linear;box-shadow:0 3px 0 #1a1a2a;}
+button:active{transform:translateY(2px);box-shadow:none;}
+.operator{background:#f5a623;color:#1e1e2f;}
+.equal{background:#2ecc71;color:white;}
+.clear{background:#e74c3c;color:white;}
+</style>
+</head>
+<body>
+<div class="calculator">
+<input type="text" id="display" class="display" readonly value="0">
+<div class="buttons">
+<button class="clear" onclick="clearDisplay()">C</button>
+<button onclick="append('(')">(</button>
+<button onclick="append(')')">)</button>
+<button class="operator" onclick="append('/')">÷</button>
+
+<button onclick="append('7')">7</button>
+<button onclick="append('8')">8</button>
+<button onclick="append('9')">9</button>
+<button class="operator" onclick="append('*')">×</button>
+
+<button onclick="append('4')">4</button>
+<button onclick="append('5')">5</button>
+<button onclick="append('6')">6</button>
+<button class="operator" onclick="append('-')">−</button>
+
+<button onclick="append('1')">1</button>
+<button onclick="append('2')">2</button>
+<button onclick="append('3')">3</button>
+<button class="operator" onclick="append('+')">+</button>
+
+<button onclick="append('0')">0</button>
+<button onclick="append('.')">.</button>
+<button onclick="deleteLast()">⌫</button>
+<button class="equal" onclick="calculate()">=</button>
+</div>
+</div>
+<script>
+const display = document.getElementById('display');
+function append(v){ if(display.value==='0' && v!=='.') display.value=v; else display.value+=v; }
+function clearDisplay(){ display.value='0'; }
+function deleteLast(){ let v=display.value; if(v.length===1||(v.length===2&&v[0]==='-')) display.value='0'; else display.value=v.slice(0,-1); }
+function calculate(){
+try{
+let exp = display.value.replace(/×/g,'*').replace(/÷/g,'/');
+let res = eval(exp);
+if(res===undefined||isNaN(res)||!isFinite(res)) display.value='오류';
+else display.value=res;
+}catch(e){ display.value='오류'; }
+}
+document.addEventListener('keydown',e=>{
+let k=e.key;
+if(!isNaN(k)||['+','-','*','/','.','(',')'].includes(k)){ append(k); e.preventDefault(); }
+else if(k==='Enter'){ calculate(); e.preventDefault(); }
+else if(k==='Backspace'){ deleteLast(); e.preventDefault(); }
+else if(k==='Escape'){ clearDisplay(); e.preventDefault(); }
+});
+</script>
+</body>
+</html>
